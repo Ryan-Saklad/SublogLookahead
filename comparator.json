@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SublogLookahead.Main.uniform_strong_converse",
+    "SublogLookahead.Main.complementary_entropy_le_fixed_lookahead_rate",
+    "SublogLookahead.Main.sublogarithmic_nearly_exponential_converse",
+    "SublogLookahead.Main.diverging_sublogarithmic_rate",
+    "SublogLookahead.Main.pairwise_sublogarithmic_criterion",
+    "SublogLookahead.Main.recurrent_lookahead_rate",
+    "SublogLookahead.Main.pentagon_lookahead_separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,190 @@
+version: v0.4
+
+project:
+  name: "Lossless Source Coding with Sublogarithmic Lookahead"
+  description: >-
+    An encoder sends one fixed-length message for an entire length-n i.i.d. finite-alphabet
+    source word, while the decoder must reconstruct each letter after observing at most d_n
+    future symbols of a correlated memoryless side sequence. We establish a uniform finite-block
+    strong converse bounding whole-word success by 2 exp(-c n β^(d+1) / (d+1)) for a constant
+    c(N, Δ) > 0 uniform across lengths, delays, channels, and sources of support size at most N;
+    prove that every sublogarithmic schedule d_n = o(log n) suffers nearly exponential decay
+    exp(-n^(1-ε)) below complementary graph entropy; identify complementary graph entropy as the
+    exact reliable rate for every diverging sublogarithmic schedule; characterize strict savings
+    below H(X) by incompleteness of the supported confusability graph (answering Weissman and
+    El Gamal under a weaker support hypothesis); show that recurring finite delays determine the
+    exact rate; and formalize a strict operational separation between lookahead 0 and lookahead 1
+    on the five-cycle (whose two underlying graph entropy values are classical).
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [cs.IT, math.PR, math.CO]
+  msc2020: [94A29, 94A17, 05C15]
+
+sources:
+  - title: "Lossless Source Coding with Sublogarithmic Lookahead"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original mathematical results and Lean 4 formalization establishing the uniform strong
+      converse (Theorem 1), complementary graph entropy characterization for diverging
+      sublogarithmic lookahead (Theorem 2), pairwise confusability criterion (Corollary 3),
+      recurrent-delay rate (Corollary 8), and operational 0-vs-1 lookahead separation on the
+      five-cycle (Proposition 9; the two underlying five-cycle graph entropies log₂(5/2) and
+      (1/2) log₂ 5 are classical via Shannon 1956, Lovász 1979, and Koulgi et al. 2003).
+  - title: "Source coding with limited-look-ahead side information at the decoder"
+    authors:
+      - Tsachy Weissman
+      - Abbas El Gamal
+    id: "IEEE Transactions on Information Theory 52(12):5218-5239, 2006"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Poses the open question of how fast decoder lookahead must grow to achieve rate savings and proves logarithmic delay suffices above conditional entropy."
+  - title: "Exponential strong converse for successive refinement with causal decoder side information"
+    authors:
+      - Lin Zhou
+      - Alfred Hero
+    id: "Entropy 21(4), article 410, 2019 (arXiv:1901.01356v2)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Closest earlier strong converse for causal decoder side information (Theorems 1 and 3); implies exponential decay for bounded waits below complementary graph entropy via supersymbol reduction, but does not give the sharper threshold R_d or the uniform dependence on growing delay d."
+  - title: "On the Shannon capacity of probabilistic graphs"
+    authors:
+      - Katalin Marton
+    id: "Journal of Combinatorial Theory, Series B 57(2):183-195, 1993"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Develops the capacity/chromatic-entropy identity underlying complementary graph entropy."
+  - title: "Source coding and graph entropies"
+    authors:
+      - Noga Alon
+      - Alon Orlitsky
+    id: "IEEE Transactions on Information Theory 42(5):1329-1339, 1996"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Develops chromatic graph entropy and OR-power entropy rates for source coding with side information."
+  - title: "On zero-error source coding with decoder side information"
+    authors:
+      - Pradeep Koulgi
+      - Ertem Tuncel
+      - Shankar L. Regunathan
+      - Kenneth Rose
+    id: "IEEE Transactions on Information Theory 49(1):99-111, 2003"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Establishes complementary graph entropy via strong-power chromatic entropy and records the classical five-cycle graph entropies (Example 1)."
+  - title: "The zero error capacity of a noisy channel"
+    authors:
+      - Claude E. Shannon
+    id: "IRE Transactions on Information Theory 2(3):8-19, 1956"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the two-letter five-cycle construction attaining rate (1/2) log₂ 5."
+  - title: "On the Shannon capacity of a graph"
+    authors:
+      - László Lovász
+    id: "IEEE Transactions on Information Theory 25(1):1-7, 1979"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proves the matching capacity upper bound √5 on the five-cycle."
+
+related_formalizations:
+  - id: "https://github.com/fujiharuka/information-theory/blob/46d276387a1312859d3d5e25ce609305c9e21b9f/InformationTheory/Shannon/SlepianWolf/Binning.lean"
+    relationship: adapts
+    note: >-
+      The finite hash-counting argument in `InformationTheory/SourceCoding/RandomBinning.lean`
+      follows the Apache-2.0 proof of `binning_collision_prob` by Haruka Fuji. No external Lean
+      modules are vendored; Challenge.lean imports only Mathlib.
+
+status:
+  scope: >-
+    Challenge.lean states all seven principal theorems in elementary finite probability using
+    only Mathlib imports: the uniform exponential strong converse (Theorem 1), the fixed-delay
+    complementary entropy lower bound and nearly exponential sublogarithmic strong converse
+    (Theorem 2(a)), the exact rate for diverging sublogarithmic schedules (Theorem 2(b)), the
+    pairwise-confusability criterion (Corollary 3), the recurrent lookahead rate identity
+    (Corollary 8), and the five-cycle 0-vs-1 lookahead separation (Proposition 9).
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon developed proofs and formalizations
+        under Ryan Saklad's direction. Lean 4 checked all formal proofs against Mathlib.
+  notes: >-
+    Most arguments, Lean 4 proofs, and exposition were produced by Claude Opus 5.6,
+    GPT 6.3 Astra, and Gemini 4 Neon under Ryan Saklad's direction.
+
+fidelity:
+  divergences: >-
+    Challenge.lean defines block success and block color entropies directly via finite sums over
+    finite alphabets X and Y, matching the manuscript's elementary discrete formulation without
+    measure-theoretic boilerplate. Operational rates are expressed in bits per symbol (base-2
+    logarithms), while the uniform strong converse and sublogarithmic decay theorems use natural
+    logarithms for message-cardinality budgets (with explicit Real.log 2 conversion factor).
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: SublogLookahead.Main
+  statements:
+    - source: "Theorem 1 (Uniform strong converse)"
+      lean: SublogLookahead.Main.uniform_strong_converse
+      module: Solution
+      status: proved
+      note: "Universal constant c(N, gap) > 0 bounding whole-word success by 2 exp(-c n β^(d+1) / (d+1)) across all lengths, delays, channels, and sources of support size at most N."
+    - source: "Theorem 2 (Fixed-delay lower bound)"
+      lean: SublogLookahead.Main.complementary_entropy_le_fixed_lookahead_rate
+      module: Solution
+      status: proved
+      note: "Complementary graph entropy lower-bounds fixedLookaheadRate p K d for every fixed delay d."
+    - source: "Theorem 2(a) (Nearly exponential sublogarithmic converse)"
+      lean: SublogLookahead.Main.sublogarithmic_nearly_exponential_converse
+      module: Solution
+      status: proved
+      note: "For any sublogarithmic schedule d_n = o(log n) and rate strictly below complementary graph entropy, whole-word success is eventually at most exp(-n^(1-ε)) for every ε > 0."
+    - source: "Theorem 2(b) (Exact rate for diverging sublogarithmic lookahead)"
+      lean: SublogLookahead.Main.diverging_sublogarithmic_rate
+      module: Solution
+      status: proved
+      note: "Whenever d_n → ∞ and d_n = o(log n), the infimum reliable rate equals complementaryGraphEntropy p K."
+    - source: "Corollary 3 (Pairwise confusability criterion)"
+      lean: SublogLookahead.Main.pairwise_sublogarithmic_criterion
+      module: Solution
+      status: proved
+      note: "Strict saving below H(X) under sublogarithmic lookahead holds iff the supported confusability graph is incomplete; when complete, success tends to 0 below H(X)."
+    - source: "Corollary 8 (Recurring waits)"
+      lean: SublogLookahead.Main.recurrent_lookahead_rate
+      module: Solution
+      status: proved
+      note: "Any schedule eventually ≥ d₀ attaining d₀ infinitely often has reliable rate equal to fixedLookaheadRate p K d₀."
+    - source: "Proposition 9 (Two waits on the five-cycle)"
+      lean: SublogLookahead.Main.pentagon_lookahead_separation
+      module: Solution
+      status: proved
+      note: "On the uniform 5-cycle edge channel, lookahead 0 requires at least log₂(5/2), lookahead 1 achieves log₂(5)/2, and log₂(5)/2 < log₂(5/2). The two underlying five-cycle graph entropy values are classical (Shannon 1956, Lovász 1979, Koulgi et al. 2003); this proposition formalizes their strict operational separation between lookahead 0 and lookahead 1."
